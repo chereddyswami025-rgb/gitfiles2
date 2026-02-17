@@ -1,170 +1,218 @@
-import pandas as pd
 import numpy as np
+import pandas as pd
 
-#we give null values in series like np.nan
-s=pd.Series([1,np.nan,6,7,5])# series is a single dimension array
-# print(s)
-
-# print(s.describe())#describes the array
-# print(s.max())
-# print(s.min())
-# print(s.mean())
-# print(s.std())#calculates standard deviation
-
-p=s.map(lambda x:x**2)
-# print(p.sort_values())
-#if inplace=true it drops the particuar index and that affects into the original series,otherwise it doesn't affect
-# drp=s.drop(3,inplace=False)#here 3 is index
-# print(drp)
-# print(s.isnull())
-# print(s.notnull())
-
-
-#filling missed values
-# s.fillna(30,inplace=True)
-# print(s)
-# print(p)
-
-
-#dropping missed values
-# dropped=s.dropna()
-# print(dropped)
-
-#indexing
-# print(s)
-# print(s.iloc[2])#iloc means integer location
-# print(s.iloc[-1])
-
-# print(s.loc[3])#location based indexing
-# a=pd.Series([5,46,27,13,19],index=['a','b','c','d','e'])
-# print(a)
-
-#accessing using elements using iloc
-# print(a.iloc[2])#we can only give integer index in iloc
-
-# print(a)
-
-#accessing using elements using loc
-# print(a.loc['c'])#in loc we can give the index of array elements which we provide
-# print(a.loc['b':'e'])#slicing
-
-#filter it returns the numbers which are gerater than 19 in array "a"
-# filter=a[a > 19]
-# print(filter)
-
-s.fillna(10,inplace=True)
-# print(s)
-# print(s.sum())
-# print(s)
-# print(s.cumsum())#cumsum adds current element with it's previous element in series
-
-
-#performs more than one operation at a time
-# aggregated=s.aggregate(['sum','mean','std'])#perform given operations on "s" array
-# print(aggregated)
-
-#dataframes in pandas
 data = {
-    "student_id": [101, 102, 103, 104, 105],
-    "name": ["Rahul", "Priya", "Aman", "Neha", "Vikas"],
-    "age": [20, 21, 19, 22, 20],
-    "course": ["Python", "Data Science", "Python", "AI", "Data Science"],
-    "marks": [78, 85, 67, 90, 72]
+    "Student_ID": [101,102,103,104,105,106,107,108,109,110,111,112,113,114,115],
+    "Name": ["Arjun","Divya","Rahul","Sneha","Kiran","Anjali","Vikram","Pooja","Ravi","Meena","Suresh","Lavanya","Teja","Swathi","Nikhil"],
+    "Gender": ["M","F","M","F","M","F","M","F","M","F","M","F","M","F","M"],
+    "Branch": ["CSE","ECE","CSE","EEE","MECH","CSE","ECE","CSE","EEE","MECH","CSE","ECE","EEE","MECH","CSE"],
+    "Year": [3,3,4,2,4,3,2,4,3,2,4,3,2,4,3],
+    "CGPA": [8.5,9.1,7.8,8.0,6.9,9.3,7.2,8.8,7.5,6.8,8.9,7.9,7.0,8.1,9.0],
+    "Maths": [85,92,78,80,69,95,72,88,75,68,90,79,70,82,91],
+    "Physics": [82,90,75,76,65,93,70,85,73,66,88,77,68,80,89],
+    "Programming": [90,94,85,70,60,98,75,92,72,65,95,80,67,78,96],
+    "Attendance_Percentage": [92,95,88,85,75,96,80,93,82,78,94,86,79,90,97],
+    "Internship_Completed": ["Yes","Yes","No","No","Yes","Yes","No","Yes","No","Yes","Yes","No","No","Yes","Yes"],
+    "Placement_Status": ["Placed","Placed","Not Placed","Placed","Not Placed","Placed","Not Placed","Placed","Not Placed","Not Placed","Placed","Not Placed","Not Placed","Placed","Placed"],
+    "Package_LPA": [6.5,8.0,0,5.5,0,9.2,0,7.5,0,0,8.8,0,0,6.0,9.5]
 }
 
-df=pd.DataFrame(data)
-#head displays first few records defaultly,if you specify any parameter in head then it displays specified number of rows
-# print(df.head(3))
-
-
-
-'''merge works on multiple dataframes
-we must specify common column to merge
-if a common column have different value then it can't be performs merge'''
-data1={
-    "id": [1, 2, 3, 4, 5],
-    "name": ["Rahul", "Priya", "Aman", "Neha", "Vikas"],
-    "age": [24, 28, 22, 35, 30],
-    "city": ["Delhi", "Mumbai", "Chennai", "Hyderabad", "Pune"] 
-    }   
-    
-df1=pd.DataFrame(data1)
+df1=pd.DataFrame(data)
 # print(df1)
 
-data2= {
-    "name": ["Vikas","Aman", "Priya", "Neha","Rahl" ],
-    "subject": ["Maths", "Science", "English", "Maths", "Science"],
-    "marks": [85, 90, 78, 88, 92]
-    }
+# print(df1.head(6))
+# print(df1.columns)
 
-df2=pd.DataFrame(data2)
+# print(df1.iloc[2])
+# print(df1['Name'])
+
+# df1['n_col']='def_val'
+# print(df1)
+
+df1.at[5,'Name']='mahesh'
+# print(df1.iloc[5])
+
+# print(df1.loc[6,['Name','Programming','Attendance_Percentage']])
+# print(df1[df1['Year']==2])
+
+# print(df1[(df1['Year']==2)&(df1['Attendance_Percentage']>=80)])
+
+# print(df1['Attendance_Percentage'].mean())
+
+#rename used to change column names
+df1.rename(columns={'Attendance_Percentage':'attend_perc'},inplace=True)
+# print(df1)
+
+c=df1.isnull().sum()
+# print(c)
 
 
-''' you can assign many values to how
-left:it displays all the records in left table and only matched from right table
-right:it displays all the records in right table and only matched from left table
-inner:it displays only matched records
-outer:it displays all records from both tables'''
+df1.loc['15','Name']=np.nan
+ 
+# print(df1.isnull().sum())
+# print(df1)
+df1.dropna(inplace=True)
+# print(df1)
 
-merge1=pd.merge(df1,df2,on='name',how="outer")
-# print(merge1)
+m=df1['Physics'].sum() 
+# print(m)
 
-#if you want to merge more than two tables,merge like below
-merge2=pd.merge(merge1,df,on='name')
-# print(merge2)
+#round is used to get only two values after point
+# print(df1['CGPA'].mean().round(2))
 
-imp_ds=pd.read_csv("top_1000_most_swapped_books.csv")
-# print(imp_ds.head(10))
-# print(imp_ds.tail(5))
-# print(imp_ds.columns)
+a=df1['Programming'].aggregate(['sum','mean'])
+# print(a)
+# print(df1)
 
-#it displays title,genre column of 98th row
-# print(imp_ds.loc[98,['title','genre']])
+#replace is used for changing values
+df1['Branch'].replace({'CSE':'AIML'},inplace=True)
+# print(df1)
 
-#selecting range of rows and multiple columns by labels
-# print(imp_ds.loc[10:20,['title','author','genre']])
-m_cond=imp_ds.loc[(imp_ds['genre']=="fantasy") & (imp_ds['age_category']=="Adult")]
-# print(m_cond)
+df1['comp_name']='def_val'
+# print(df1)
 
-#prints  single row we specified
-# print(imp_ds.loc[10])
+df1.loc[5,'comp_name']='wipro'
+ 
+# print(df1)
 
-# print(imp_ds.head(15))
+# print(df1.iloc[3:8,2:7])
 
-#it displays 12th index and 1,2,3,4 columns
-# print(imp_ds.iloc[13,[1,2,3,4]])
 
-#it displays 10 to 15 rows and 1,2 columns
-# print(imp_ds.iloc[10:15,1:3])
+#converting into csv
+c=df1.to_csv()
+# print(c)
 
-#it displays values at index 1(row) and genre
-# print(imp_ds.at[1,'genre'])
+# print(df1['CGPA'].dtype)
 
-#prints title only of specified index
-# x=imp_ds.loc[1,'title']
-# print(x)
-# y=imp_ds[(imp_ds['movie_release_year']>2015)&(imp_ds['age_category']=='Adult')]
-# print(len(y))
+#to know the datatypes of all columns
+# print(df1.dtypes)
 
-# print(imp_ds.head(10))
+# print(df1['Programming'].sort_values())
+# print(df1['Programming'].sort_index())
 
-# print(n_ds)
+# df1['CGPA']=df1['CGPA'].astype(int)
+# print(df1["CGPA"].dtype)
+# print(df1.duplicated())
+df2=df1[df1['Branch'].duplicated()]
+# print(df2)
+# print(df1)
 
-#axis=0 for droping rows and 1 for dropping columns
-# n_ds=imp_ds.drop('author',axis=1)
-# print(n_ds.head(5))
 
-#if we want to drop entire row then give index and axis=0
-# m=imp_ds.drop(3,axis=0)
-# print(m.head(5))
-'''updating values at specified index'''
-# imp_ds.at[1,'author']='swami'
-# print(imp_ds.head(10))
-#print(imp_ds.describe())
+# #for selecting multiple columns we add '[[]]' double brackets
+# cus_df=df1[['CGPA','attend_perc']]
 
-#adding new column to the dataset temorarily if you give inplave=true then it will be permanent
-# imp_ds['n_col']='default val'
-print(imp_ds.head(5))
+# print(cus_df)
+# print(cus_df.corr())
 
-x=imp_ds.at([2,'title'])='rich dad poor dad'
-print(imp_ds.head(5))
+
+# df1.drop('comp_name',axis=1,inplace=True)
+# print(df1)
+
+'''
+value_counts() is used to:
+📊 Count the frequency of unique values in a column.
+'''
+y=df1['Year'].value_counts()
+print(y)
+
+
+#for excel conversion you have to install  'openpyxl'
+'''
+✅ How To Open Excel File Correctly
+
+You must open it using:
+
+Microsoft Excel
+
+WPS Office
+
+LibreOffice
+
+Google Sheets
+
+OR
+
+Right click → Open With → Excel
+
+
+'''
+
+# # print(df1.to_excel("output.xlsx"))
+
+# print(df1.shape)
+
+# print(df1)
+# df1['Maths']=df1['Maths'].apply(lambda x:x+2)
+
+# print(df1)
+
+'''
+Moving downwards → column-wise → axis=0
+Moving sideways → row-wise → axis=1
+'''
+
+# df1['Total']=df1.apply(lambda row:row['Maths']+row['Physics'],axis=1)
+# print(df1)
+
+# print(df1["Maths"])
+# #applymap() is used to apply a function to every single element of a DataFrame.
+
+# df3=df1[['Maths','Physics','Programming']]
+
+# df3=df3.applymap(lambda x:x*x)
+
+# print(df3)
+
+
+df1["Admission_Date"] = [
+    "2023-06-22","2023-06-01","2022-06-11","2024-06-01","2022-06-01",
+    "2023-06-08","2024-06-09","2022-06-01","2023-06-15","2024-06-01",
+    "2022-06-01","2023-06-07","2024-06-10","2022-06-01","2023-06-12"
+]
+
+# print(df1)
+
+# date=pd.to_datetime(df1["Admission_Date"])
+# print(date)
+
+
+# #extracting year from date
+# print(date.dt.year)
+
+# #extracting day from date
+# print(date.dt.day)
+
+# toppers=df1.groupby('CGPA').count()
+
+
+# print(toppers)
+
+'''
+Note:if you doesnt perform any calculation(like count,sum) on groupby it gives output in the objective form
+'''
+
+'''
+If you don’t add any aggregation function, groupby() will return a GroupBy object, not a normal DataFrame.
+
+'''
+
+mat_top=df1.groupby('Branch').agg(
+    high_marks=('Maths',lambda x:(x>90).sum())
+)
+
+#displays those who got maths marks>85 in by distinct branches
+print(mat_top)
+# print(df1)
+# print(df1.shape)
+
+'''
+Note:count checks every row and adds even the con is satisfied or not so it shows wrong
+but condition sum only adds satisfied rows
+'''
+
+
+#filtering aiml branch
+filter=df1[df1['Branch']=='AIML']
+print(filter)
+
+
